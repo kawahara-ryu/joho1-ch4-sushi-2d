@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>二重ループ回転寿司 〜皿の上の乱〜 | プログラミング教材</title>
+  <meta name="description" content="の『2次元配列と二重ループ』をサイバー回転寿司の世界観で直感的にマスター！共通テスト用プログラム表記（DNCL）完全準拠の学習Webアプリ。">
+  <link rel="stylesheet" href="./lego-base.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./lego-suite.css">
+</head>
+<body>
+  <div class="container">
+    <!-- ヘッダー -->
+    <header>
+      <div class="brand-title">
+        <div class="brand-icon">🍣</div>
+        <div class="brand-text">
+          <h1>二重ループ回転寿司 〜皿の上の乱〜</h1>
+          <p>共通テスト用プログラム表記（DNCL）準拠</p>
+        </div>
+      </div>
+      <div class="header-controls" style="display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
+        <button type="button" id="btn-suite-mock" class="btn-icon" title="共通テスト実戦演習を開く">📋 共通テスト演習</button>
+        <button type="button" id="btn-suite-hub" class="btn-icon" title="特訓＆推しハブを開く">🔥 特訓＆推し</button>
+        <button id="btn-bgm" class="btn-icon" title="BGM切替">
+          <span id="bgm-icon">🔊</span> <span id="bgm-text">BGM ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         タイトル画面
+         ========================================== -->
+    <main id="screen-title">
+      <div class="title-hero">
+        <span class="title-badge">第4章 2次元配列と多重ループ</span>
+        <img src="sushi_loop_title.jpg" alt="二重ループ回転寿司 メインビジュアル">
+      </div>
+
+      <div class="title-heading">
+        <h2><span>皿の上の電脳レーンを</span><span>二重ループで走査せよ！</span></h2>
+        <div class="title-desc">
+          <p style="margin-bottom: 8px;">🍣 <strong>サイバー回転寿司屋台へようこそニャ！</strong></p>
+          <p style="margin-bottom: 8px;">外側ループ（行）と内側ループ（列）が織りなす二重ループの魔力。</p>
+          <p>レーンを行き交う極上寿司と激辛大根寿司を、DNCLコードで完全掌握するニャ！</p>
+        </div>
+      </div>
+
+      <div class="mode-selection-box">
+        <div class="mode-title">
+          <span>🎯 修行モードを選択するニャ</span>
+        </div>
+        <div class="mode-grid">
+          <div class="mode-card active" data-mode="all">
+            <span class="mode-tag tag-all">全修練</span>
+            <h3>全問チャレンジ</h3>
+            <p>基礎から応用・共通テスト級まで全14問を通しで完全制覇！</p>
+          </div>
+          <div class="mode-card" data-mode="beginner">
+            <span class="mode-tag tag-beginner">初級</span>
+            <h3>開店準備の段</h3>
+            <p>2次元配列の添字 `[i][j]` の意味と要素書き換えの基礎（4問）</p>
+          </div>
+          <div class="mode-card" data-mode="intermediate">
+            <span class="mode-tag tag-intermediate">中級</span>
+            <h3>握り演武の段</h3>
+            <p>二重ループの基本構造、全要素合計、行ごとの小計リセット（4問）</p>
+          </div>
+          <div class="mode-card" data-mode="advanced">
+            <span class="mode-tag tag-advanced">上級</span>
+            <h3>免許皆伝の段</h3>
+            <p>九九表生成、激辛大根探索、最大値の座標特定、対角スキャン（4問）</p>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-start-game">
+        <span>🍣</span> 回転レーン起動（START）
+      </button>
+    </main>
+
+    <!-- ==========================================
+         出題画面（クイズ）
+         ========================================== -->
+    <section id="screen-quiz">
+      <!-- ステータスバー -->
+      <div class="quiz-status-bar">
+        <div class="status-item">
+          <span class="status-label">問題:</span>
+          <span id="quiz-progress-text" class="status-value">1 / 14</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="quiz-progress-fill" class="progress-bar-fill"></div>
+        </div>
+        <div class="status-item">
+          <span class="status-label">正解数:</span>
+          <span id="quiz-score-text" class="status-value">0</span>
+        </div>
+      </div>
+
+      <!-- 2カラム問題レイアウト -->
+      <div class="quiz-main-grid">
+        <!-- 左カラム：問題文 & コード -->
+        <div class="quiz-left-col">
+          <div class="question-card">
+            <div class="question-header">
+              <span id="question-badge" class="question-badge">初級</span>
+              <span id="question-category" class="question-category">2次元配列の添字</span>
+            </div>
+            <h2 id="question-title" class="question-title">第1問：電脳レーンの皿番地</h2>
+            <p id="question-desc" class="question-desc">問題文がここに入ります</p>
+          </div>
+
+          <div class="code-container">
+            <span class="code-badge">DNCL コード</span>
+            <pre class="dncl-code"><code id="question-code"></code></pre>
+          </div>
+        </div>
+
+        <!-- 右カラム：2次元グリッドHUD & 選択肢 -->
+        <div class="quiz-right-col">
+          <!-- 2次元配列HUD（回転寿司レーン盤面） -->
+          <div class="hud-card">
+            <div class="hud-title">
+              <span>🍣 電脳レーンHUD（2次元配列 Plate）</span>
+              <span id="hud-status" class="hud-indicator">Plate[行][列]</span>
+            </div>
+            <div class="sushi-grid-wrapper">
+              <table id="sushi-grid-table" class="sushi-grid-table">
+                <!-- 動的生成 -->
+              </table>
+            </div>
+          </div>
+
+          <!-- 4択選択肢 -->
+          <div id="choices-container" class="choices-container">
+            <!-- 動的生成 -->
+          </div>
+
+          <!-- 解説カード -->
+          <div id="explanation-card" class="explanation-card">
+            <div id="exp-header" class="exp-header">
+              <span id="exp-icon">⭕</span>
+              <span id="exp-title">正解！お見事ニャ！</span>
+            </div>
+            <p id="exp-body" class="exp-body">解説文がここに入ります</p>
+            <div class="exp-controls">
+              <button id="btn-next" class="btn-next-question">次の皿へ進む ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         リザルト画面
+         ========================================== -->
+    <section id="screen-result">
+      <div class="result-hero">
+        <img src="sushi_loop_clear.jpg" alt="クリアビジュアル">
+      </div>
+
+      <div class="result-score-box">
+        <h2 id="result-title" class="result-title">電脳寿司マスター認定！</h2>
+        <div id="result-score-display" class="result-score-display">14 / 14</div>
+        <p id="result-rank-text" class="result-rank-text">ランク: S+ (神速の板前)</p>
+        <p id="result-comment" class="result-comment">
+          お見事ニャ！2次元配列の添字と二重ループの構造を完璧に見抜いたニャ！<br>
+          共通テストのプログラム問題でも迷わず満点間違いなしニャ！
+        </p>
+      </div>
+
+      <!-- Classroom 提出用合言葉 -->
+      <div class="secret-word-card">
+        <div class="secret-label">📋 Google Classroomの解答に以下の「あいことば」を入力してください。</div>
+        <div class="secret-code-wrapper">
+          <span id="secret-code" class="secret-code">SUSHI-LOOP-9999</span>
+          <button id="btn-copy-secret" class="btn-copy">コピー</button>
+        </div>
+        
+      </div>
+
+      <!-- 復習セクション -->
+      <div class="review-section">
+        <div class="review-section-title">
+          <span>🔍 皿ごとの全問復習＆トレース演武</span>
+        </div>
+        <div id="review-cards-list" class="review-cards-list">
+          <!-- 動的生成 -->
+        </div>
+      </div>
+
+      <!-- アクションボタン -->
+      <div class="result-actions">
+        <button id="btn-retry" class="btn-retry">もう一度挑戦するニャ</button>
+        <button id="btn-home" class="btn-home">タイトルへ戻る</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         トレース表演武モーダル
+         ========================================== -->
+    <div id="modal-trace" class="modal-overlay">
+      <div class="modal-content">
+        <button id="modal-close" class="modal-close-btn">&times;</button>
+        <div class="modal-header">
+          <h3 id="modal-title">トレース演武：第1問</h3>
+        </div>
+        
+        <!-- モーダル内盤面HUD -->
+        <div class="hud-card" style="margin-bottom: 16px;">
+          <div class="hud-title">
+            <span>🍣 二重ループ走査シミュレータ</span>
+            <span id="modal-coord-text" class="hud-indicator">現在: i=0, j=0</span>
+          </div>
+          <div class="sushi-grid-wrapper">
+            <table id="modal-grid-table" class="sushi-grid-table">
+              <!-- 動的生成 -->
+            </table>
+          </div>
+        </div>
+
+        <div class="trace-step-controls">
+          <button id="btn-step-prev" class="btn-step">◀ 前のステップ</button>
+          <span id="modal-step-indicator" class="trace-step-indicator">ステップ 1 / 5</span>
+          <button id="btn-step-next" class="btn-step">次のステップ ▶</button>
+        </div>
+
+        <div id="modal-action-desc" class="trace-action-desc">
+          二重ループが開始されました。
+        </div>
+      </div>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+      <p>BGM: 魔王魂</p>
+    </footer>
+  </div>
+
+  <!-- スクリプト読み込み -->
+  <audio id="audio-title" src="bgm_title.mp3" loop></audio>
+  <audio id="audio-main" src="bgm_main.mp3" loop></audio>
+  <script src="./lego-audio.js"></script>
+  <script src="./lego-ui.js"></script>
+  <script src="questions.js"></script>
+  <script src="main.js"></script>
+  <script src="./lego-suite.js"></script>
+  <script src="./suite_exam.js"></script>
+</body>
+</html>
