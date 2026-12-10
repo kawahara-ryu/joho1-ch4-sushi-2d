@@ -177,6 +177,85 @@ i を 0 から 2 まで 1 ずつ増やしながら繰り返す:
                     { label: 'オ', title: '空欄［オ］：図1の緑枠（主対角線 (0,0)(1,1)(2,2)）に共通する添字条件', opts: ['i = j', 'i + j = 2', 'i > j', 'i < j'], ans: 0, hint: '(0,0), (1,1), (2,2) は行番号と列番号がすべてどうなっている？', exp: '主対角線の要素はすべて行と列が等しい <strong>i = j</strong>（<code>Sushi[i][i]</code>）です。' },
                     { label: 'カ', title: '空欄［カ］：図1の主対角線（緑枠3皿：100, 300, 200）の合計金額（円）', opts: ['600', '500', '700', '800'], ans: 0, hint: '100 ＋ 300 ＋ 200 ＝ ？', exp: '100 ＋ 300 ＋ 200 ＝ <strong>600円</strong> です。' }
                 ]
+            },
+            {
+                shortName: '類題3（2027予想）：2次元配列 3×3画像ぼかしフィルタ（複製配列＆端除外）',
+                badge: '4×4画素マップSVG・4重ループ＆Copy分離（全6空欄）',
+                rescueSteps: [
+                    { head: 'STEP 1：端の画素を除外する境界ループ', body: '周囲3×3を参照するため外周（0行/列と末尾行/列）は計算不可！内側ループは <b>1 から tate - 2</b>！' },
+                    { head: 'STEP 2：4重ループと3×3平均計算', body: '<code>dy=-1..1</code>・<code>dx=-1..1</code> で <b>Pic[i + dy][j + dx]</b> の9画素を足して9で割る！図1の(1,1)は 90÷9 ＝ <b>10</b>！' },
+                    { head: 'STEP 3：なぜ複製配列 Copy が必須？', body: '元配列 <code>Pic</code> を直接上書きすると、次の画素の計算に<b>処理後の値</b>が混入して結果がズレるから！' }
+                ],
+                passageHtml: `
+                    <p class="ls-passage-text">
+                        2026年度模試でも出題された<strong>2次元配列の画像処理（3×3ぼかしフィルタ）</strong>を考える。高さ <code>tate</code>・幅 <code>yoko</code> の2次元配列 <code>Pic[i][j]</code> に対し、自分と上下左右・斜めの計9画素の平均値（切り捨て）へ置き換えるには、隣が存在しない外周の端画素を除き、行ループ <code>i</code> を <span class="ls-blank-chip" id="ls-chip-0">ア</span> まで回す必要がある。<strong>図1</strong>の 4×4 画像では、外周12画素を除いた内側 <span class="ls-blank-chip" id="ls-chip-1">イ</span> 画素が処理対象となる。
+                    </p>
+
+                    <div class="ls-figure-box">
+                        <div class="ls-figure-title">🖼️ 図1：4×4 画像 <code>Pic[i][j]</code>（灰＝端除外、青＝処理対象4画素）＆ 表1：3×3フィルタ規則</div>
+                        <div class="ls-fig-grid2">
+                            <div class="ls-fig-sub">
+                                <div class="ls-fig-cap">図1：座標 (1,1) の周囲3×3（赤枠）平均＝［エ］</div>
+                                <svg class="ls-svg-light" viewBox="0 0 246 138" aria-label="4x4 2次元配列ぼかしフィルタ図">
+                                    <text x="64" y="14" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">j=0</text>
+                                    <text x="112" y="14" text-anchor="middle" font-size="8" font-weight="900" fill="#2563eb">j=1</text>
+                                    <text x="160" y="14" text-anchor="middle" font-size="8" font-weight="900" fill="#2563eb">j=2</text>
+                                    <text x="208" y="14" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">j=3</text>
+                                    <text x="20" y="34" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">i=0</text>
+                                    <text x="20" y="62" text-anchor="middle" font-size="8" font-weight="900" fill="#2563eb">i=1</text>
+                                    <text x="20" y="90" text-anchor="middle" font-size="8" font-weight="900" fill="#2563eb">i=2</text>
+                                    <text x="20" y="118" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">i=3</text>
+                                    <!-- Row 0 -->
+                                    <rect x="42" y="20" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="64" y="36" text-anchor="middle" font-size="9" fill="#475569">0</text>
+                                    <rect x="90" y="20" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="112" y="36" text-anchor="middle" font-size="9" fill="#475569">9</text>
+                                    <rect x="138" y="20" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="160" y="36" text-anchor="middle" font-size="9" fill="#475569">9</text>
+                                    <rect x="186" y="20" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="208" y="36" text-anchor="middle" font-size="9" fill="#475569">0</text>
+                                    <!-- Row 1 -->
+                                    <rect x="42" y="48" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="64" y="64" text-anchor="middle" font-size="9" fill="#475569">9</text>
+                                    <rect x="90" y="48" width="44" height="24" fill="#fef08a" stroke="#d97706" stroke-width="2"/><text x="112" y="64" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">27★</text>
+                                    <rect x="138" y="48" width="44" height="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="160" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">9</text>
+                                    <rect x="186" y="48" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="208" y="64" text-anchor="middle" font-size="9" fill="#475569">0</text>
+                                    <!-- Row 2 -->
+                                    <rect x="42" y="76" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="64" y="92" text-anchor="middle" font-size="9" fill="#475569">9</text>
+                                    <rect x="90" y="76" width="44" height="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="112" y="92" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">9</text>
+                                    <rect x="138" y="76" width="44" height="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="160" y="92" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">9</text>
+                                    <rect x="186" y="76" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="208" y="92" text-anchor="middle" font-size="9" fill="#475569">0</text>
+                                    <!-- Row 3 -->
+                                    <rect x="42" y="104" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="64" y="120" text-anchor="middle" font-size="9" fill="#475569">0</text>
+                                    <rect x="90" y="104" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="112" y="120" text-anchor="middle" font-size="9" fill="#475569">0</text>
+                                    <rect x="138" y="104" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="160" y="120" text-anchor="middle" font-size="9" fill="#475569">0</text>
+                                    <rect x="186" y="104" width="44" height="24" fill="#e2e8f0" stroke="#94a3b8"/><text x="208" y="120" text-anchor="middle" font-size="9" fill="#475569">0</text>
+                                    <!-- (1,1)周囲3x3の赤点線枠 -->
+                                    <rect x="40" y="18" width="144" height="84" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+                                </svg>
+                            </div>
+                            <div class="ls-fig-sub">
+                                <div class="ls-fig-cap">表1：3×3 ぼかし4重ループの構造</div>
+                                <table class="ls-table">
+                                    <thead><tr><th>項目</th><th>DNCL 記述・意味</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>行・列範囲</td><td class="hl-blank">［ア］（列も 1..yoko-2）</td></tr>
+                                        <tr><td>近傍加算</td><td class="hl-blank"><code>wa = wa + ［ウ］</code></td></tr>
+                                        <tr><td>書き込み先</td><td>複製配列 <code>Copy[i][j] = wa ÷ 9</code></td></tr>
+                                        <tr><td>総加算回数</td><td class="hl-blank">内側画素数 × 9 ＝ ［カ］回</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="ls-passage-text">
+                        各内側画素 <code>(i, j)</code> について、縦オフセット <code>dy</code>（<code>-1〜1</code>）と横オフセット <code>dx</code>（<code>-1〜1</code>）の二重ループで <span class="ls-blank-chip" id="ls-chip-2">ウ</span> を合計し、9で割って複製配列 <code>Copy[i][j]</code> に保存する。<strong>図1</strong>の赤点線枠（<code>(1, 1)</code> の周囲9画素：合計 90）の平均値は <span class="ls-blank-chip" id="ls-chip-3">エ</span> である。このとき元配列 <code>Pic</code> を直接上書きせず <code>Copy</code> へ分けるのは <span class="ls-blank-chip" id="ls-chip-4">オ</span> であり、<strong>図1</strong>全体で近傍画素を加算する処理は合計 <span class="ls-blank-chip" id="ls-chip-5">カ</span> 回実行される。
+                    </p>
+                `,
+                blanks: [
+                    { label: 'ア', title: '空欄［ア］：端の行（0 と tate-1）を除外して走査する行ループ i の範囲', opts: ['1 から tate - 2', '0 から tate - 1', '1 から tate - 1', '0 から tate - 2'], ans: 0, hint: '先頭行 0 と末尾行 tate - 1 の両端を1行ずつ外すよ！', exp: '両端を除いた内側行は <strong>1 から tate - 2</strong> です（4×4なら 1〜2）。' },
+                    { label: 'イ', title: '空欄［イ］：図1（4×4画像）で端12画素を除いた処理対象の内側画素数', opts: ['4', '9', '12', '16'], ans: 0, hint: 'i=1..2 の2行 × j=1..2 の2列 ＝ 何画素？', exp: '(4 − 2) × (4 − 2) ＝ 2 × 2 ＝ <strong>4画素</strong> が処理対象です。' },
+                    { label: 'ウ', title: '空欄［ウ］：元配列 Pic からオフセット (dy, dx) だけずらした近傍画素の参照式', opts: ['Pic[i + dy][j + dx]', 'Copy[i + dy][j + dx]', 'Pic[dy][dx]', 'Pic[i + dx][j + dy]'], ans: 0, hint: '行 i に縦ズレ dy、列 j に横ズレ dx を足して元配列 Pic を読む！', exp: '元画像の近傍画素は <strong>Pic[i + dy][j + dx]</strong> で参照します。' },
+                    { label: 'エ', title: '空欄［エ］：図1で (1, 1) の周囲9画素（合計90）を9で割った Copy[1][1] の値', opts: ['10', '9', '12', '27'], ans: 0, hint: '(0+9+9) + (9+27+9) + (9+9+9) = 90。これを 9 で割ると？', exp: '90 ÷ 9 ＝ <strong>10</strong> になります（中央の27が周囲の9になじんでぼかされる！）。' },
+                    { label: 'オ', title: '空欄［オ］：元配列 Pic を直接書き換えず複製配列 Copy を用意する決定的な理由', opts: ['処理途中の更新後の画素値が次の画素計算に混ざるのを防ぐため', '元配列の2次元データは読み取り専用で代入命令が使えないため', '端の12画素もすべて0へ自動消去して画像サイズを縮小するため', '合計値waを9で割るとき切り捨てではなく四捨五入を行うため'], ans: 0, hint: '(1,1)を先に10へ書き換えると、隣の(1,2)を計算するとき27ではなく10を読んでしまう！', exp: '元配列を直接書き換えると<strong>更新済みの値が後続画素の計算へ混入する</strong>ため、複製配列 Copy へ分離します。' },
+                    { label: 'カ', title: '空欄［カ］：図1（内側4画素）で9画素ずつの加算が行われる総実行回数', opts: ['36', '13', '16', '81'], ans: 0, hint: '4重ループの総回数 ＝ 2(行) × 2(列) × 3(dy) × 3(dx) ＝ 4 × 9！', exp: '内側4画素 × 周囲9画素 ＝ <strong>36回</strong> 実行されます。' }
+                ]
             }
         ],
         redPenCases: [
