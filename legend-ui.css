@@ -1,0 +1,43 @@
+*, *::before, *::after {
+    font-variant-ligatures: none !important;
+    font-feature-settings: "liga" 0, "calt" 0 !important;
+}
+.legend-fm-hud {
+    position: sticky; top: 0; z-index: 20;
+    background: #5C624A; border-bottom: 3px solid #D6D3C4;
+    padding: 6px 12px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 8px;
+    font-family: Consolas, 'Meiryo', monospace;
+}
+.legend-fm-plate {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: linear-gradient(180deg, #747B5E, #4D533C);
+    border: 2px solid #E5E7EB; border-radius: 5px; padding: 3px 10px;
+    font-size: 0.74rem; color: #F5F5F4;
+}
+.legend-fm-plate strong { color: #FEF08A; }
+.legend-fm-toggle {
+    background: #1D4ED8; color: #FFFFFF; border: 2px solid #93C5FD;
+    border-radius: 6px; padding: 4px 10px; font-weight: 900; font-size: 0.75rem; cursor: pointer;
+}
+body.legend-fm-on {
+    background: #1E2419 !important;
+    background-image: linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px) !important;
+    background-size: 28px 28px !important;
+}
+body.legend-fm-on header {
+    border: 2px solid #C7C4B4 !important;
+    background: #2D3225 !important;
+}
+body.legend-fm-on .hud-card,
+body.legend-fm-on .question-card,
+body.legend-fm-on .title-hero {
+    border: 2px solid #C7C4B4 !important;
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.35) !important;
+}
+body.legend-fm-on .sushi-grid-table td.active,
+body.legend-fm-on .sushi-grid-table td.current {
+    background: rgba(37, 99, 235, 0.78) !important;
+    border-color: #93C5FD !important;
+}
